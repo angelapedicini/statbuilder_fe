@@ -1,21 +1,49 @@
 :root {
-    font-family: Inter, "Segoe UI", system-ui, sans-serif;
-    color: #f4f4f8;
-    background: #0e0e12;
+    font-family: "Geist", Roboto, system-ui, sans-serif;
+    color: var(--text);
+    background: var(--bg);
     font-synthesis: none;
     text-rendering: optimizeLegibility;
-    color-scheme: dark;
+    color-scheme: light dark;
 
-    --bg: #0e0e12;
-    --card: #17171c;
-    --card-2: #1d1d24;
-    --border: #272730;
-    --text: #f4f4f8;
-    --text-muted: #9a9aa8;
-    --text-dim: #6b6b79;
-    --accent: #6d4aff;
-    --accent-soft: #3d2f80;
-    --accent-text: #8b6dff;
+    /* Palette portfolio */
+    --bg: #f1f1f3;
+    --paper: #ffffff;
+    --subtle: #dde0e4;
+    --divider: #e2e8f0;
+    --text: #111827;
+    --muted: #64748b;
+    --primary: #1f2937;
+    --on-primary: #f8fafc;
+    --ok: #15803d;
+    --shadow: 0 2px 4px rgba(0,0,0,.06);
+
+    /* Mappatura variabili StatBuilder */
+    --card: var(--paper);
+    --card-2: var(--subtle);
+    --border: var(--divider);
+    --text-muted: var(--muted);
+    --text-dim: #94a3b8;
+    --accent: var(--primary);
+    --accent-soft: var(--subtle);
+    --accent-text: var(--primary);
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg: #111827;
+        --paper: #1f2937;
+        --subtle: #1b2838;
+        --divider: #4b5563;
+        --text: #f1f5f9;
+        --muted: #94a3b8;
+        --primary: #f1f5f9;
+        --on-primary: #1f2937;
+        --ok: #4ade80;
+        --shadow: 0 2px 4px rgba(0,0,0,.25);
+
+        --text-dim: #64748b;
+    }
 }
 
 * {
