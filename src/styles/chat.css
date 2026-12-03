@@ -1,3 +1,6 @@
+
+/* CHAT LAYOUT */
+
 .chat-shell {
     display: flex;
     flex-direction: column;
@@ -6,7 +9,7 @@
     background: var(--bg);
 }
 
-/* HEADER: solo titolo grande, niente barra */
+/* HEADER */
 
 .chat-header {
     flex-shrink: 0;
@@ -60,7 +63,7 @@
     margin-bottom: 20px;
 }
 
-/* bolla assistente */
+/* ASSISTANT MESSAGE */
 
 .message-content {
     display: inline-block;
@@ -69,8 +72,8 @@
     padding: 12px 20px;
     border: 1px solid var(--border);
     border-radius: 20px;
-    background: var(--card);
-    color: var(--text);
+    background: var(--assistant-message-bg);
+    color: var(--assistant-message-text);
     line-height: 1.6;
     font-size: 0.95rem;
     overflow-wrap: anywhere;
@@ -78,7 +81,7 @@
 
 .message-content h2 {
     margin: 0 0 10px;
-    color: var(--text);
+    color: var(--assistant-message-text);
     font-size: 1.25rem;
     font-weight: 650;
     letter-spacing: -0.3px;
@@ -91,6 +94,8 @@
 .message-content p:last-child {
     margin-bottom: 0;
 }
+
+/* SUGGERIMENTI NELLA CHAT */
 
 .suggestion {
     margin-top: 14px !important;
@@ -114,8 +119,8 @@
     padding: 12px 20px;
     border: none;
     border-radius: 999px;
-    background: var(--accent);
-    color: #fff;
+    background: var(--user-message-bg);
+    color: var(--user-message-text);
     line-height: 1.5;
     overflow-wrap: anywhere;
     white-space: pre-wrap;
@@ -134,11 +139,18 @@
 }
 
 .error-message {
-    color: #fca5a5;
-    border-color: #4a2330;
+    color: #b91c1c;
+    border-color: #fecaca;
 }
 
-/* COMPOSER: pillola fluttuante */
+@media (prefers-color-scheme: dark) {
+    .error-message {
+        color: #fca5a5;
+        border-color: #7f1d1d;
+    }
+}
+
+/* COMPOSER */
 
 .composer-area {
     position: fixed;
@@ -160,14 +172,15 @@
     border: 1px solid var(--border);
     border-radius: 28px;
     background: var(--card);
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
     transition: border-color 0.2s, box-shadow 0.2s;
     pointer-events: auto;
 }
 
 .composer:focus-within {
     border-color: var(--accent);
-    box-shadow: 0 0 0 3px rgba(109, 74, 255, 0.18), 0 8px 32px rgba(0, 0, 0, 0.45);
+    box-shadow: 0 0 0 3px var(--focus-ring),
+                0 8px 32px rgba(0, 0, 0, 0.08);
 }
 
 .composer textarea {
@@ -204,6 +217,8 @@
     white-space: nowrap;
 }
 
+/* SEND BUTTON */
+
 #ask-button {
     display: flex;
     align-items: center;
@@ -211,22 +226,27 @@
     padding: 11px 22px;
     border: none;
     border-radius: 999px;
-    background: var(--accent);
-    color: #fff;
+    background: var(--button-bg);
+    color: var(--button-text);
     cursor: pointer;
     font-size: 0.9rem;
     font-weight: 600;
     transition: background 0.2s, transform 0.2s;
 }
 
-#ask-button:hover {
-    background: #7f60ff;
+#ask-button:hover:not(:disabled) {
+    background: var(--button-hover);
     transform: translateY(-1px);
 }
 
+#ask-button:focus-visible {
+    outline: 2px solid var(--accent-text);
+    outline-offset: 3px;
+}
+
 #ask-button:disabled {
-    background: var(--accent-soft);
-    color: #a79ad6;
+    background: var(--button-disabled-bg);
+    color: var(--button-disabled-text);
     cursor: wait;
     transform: none;
 }
@@ -239,7 +259,7 @@
     pointer-events: auto;
 }
 
-/* SCROLLBAR TEXTAREA */
+/* TEXTAREA SCROLLBAR */
 
 .composer textarea::-webkit-scrollbar {
     width: 6px;
@@ -259,7 +279,6 @@
     background: var(--accent-soft);
 }
 
-/* Firefox e browser senza ::-webkit-scrollbar */
 @supports not selector(::-webkit-scrollbar) {
     .composer textarea {
         scrollbar-width: thin;
@@ -267,7 +286,7 @@
     }
 }
 
-/* SCROLLBAR CONVERSAZIONE */
+/* CONVERSATION SCROLLBAR */
 
 .conversation::-webkit-scrollbar {
     width: 7px;
@@ -307,5 +326,149 @@
 
     .user-bubble {
         max-width: 90%;
+    }
+}
+
+/* RESULTS TABLE */
+
+.message-table {
+    width: 100%;
+    margin-top: 16px;
+    overflow-x: auto;
+}
+
+.tabulator {
+    border: 1px solid var(--border) !important;
+    border-radius: 16px;
+    overflow: hidden;
+    background: var(--card) !important;
+    color: var(--text) !important;
+    font-size: 0.85rem;
+}
+
+.tabulator .tabulator-header {
+    border-bottom: 1px solid var(--border) !important;
+    background: var(--card-2) !important;
+    color: var(--text) !important;
+}
+
+.tabulator .tabulator-header .tabulator-col {
+    background: var(--card-2) !important;
+    border-right: 1px solid var(--border) !important;
+}
+
+.tabulator .tabulator-header .tabulator-col .tabulator-col-content {
+    padding: 10px 10px 8px;
+}
+
+.tabulator .tabulator-header .tabulator-col-title {
+    font-weight: 650;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--accent-text);
+}
+
+.tabulator .tabulator-header .tabulator-col .tabulator-header-filter input {
+    padding: 7px 12px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    outline: none;
+    background: var(--bg);
+    color: var(--text);
+}
+
+.tabulator .tabulator-header .tabulator-col .tabulator-header-filter input:focus {
+    border-color: var(--accent);
+}
+
+.tabulator .tabulator-tableholder .tabulator-table {
+    background: var(--card) !important;
+}
+
+.tabulator .tabulator-row {
+    background: var(--card) !important;
+    color: var(--text) !important;
+    border-bottom: 1px solid var(--border) !important;
+}
+
+.tabulator .tabulator-row.tabulator-row-even {
+    background: var(--card-2) !important;
+}
+
+.tabulator .tabulator-row:hover {
+    background: var(--subtle) !important;
+}
+
+.tabulator .tabulator-cell {
+    border-right: 1px solid var(--border) !important;
+    padding: 12px 10px;
+}
+
+.tabulator .tabulator-footer {
+    border-top: 1px solid var(--border) !important;
+    background: var(--card-2) !important;
+    color: var(--text-muted) !important;
+}
+
+.tabulator .tabulator-footer .tabulator-page {
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--card);
+    color: var(--text-muted);
+}
+
+.tabulator .tabulator-footer .tabulator-page.active {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: var(--on-primary);
+}
+
+.tabulator .tabulator-footer .tabulator-page-size {
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--card);
+    color: var(--text-muted);
+}
+
+.tabulator .tabulator-placeholder {
+    background: var(--card) !important;
+    color: var(--text-dim) !important;
+}
+
+/* TABLE SCROLLBAR */
+
+.tabulator .tabulator-tableholder::-webkit-scrollbar,
+.message-table::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+.tabulator .tabulator-tableholder::-webkit-scrollbar-track,
+.message-table::-webkit-scrollbar-track {
+    background: var(--card);
+}
+
+.tabulator .tabulator-tableholder::-webkit-scrollbar-thumb,
+.message-table::-webkit-scrollbar-thumb {
+    border-radius: 8px;
+    background: var(--border);
+}
+
+.tabulator .tabulator-tableholder::-webkit-scrollbar-thumb:hover,
+.message-table::-webkit-scrollbar-thumb:hover {
+    background: var(--accent-soft);
+}
+
+.tabulator .tabulator-tableholder::-webkit-scrollbar-corner,
+.message-table::-webkit-scrollbar-corner {
+    background: var(--card);
+}
+
+@supports not selector(::-webkit-scrollbar) {
+    .tabulator .tabulator-tableholder,
+    .message-table {
+        scrollbar-width: thin;
+        scrollbar-color: var(--border) var(--card);
     }
 }

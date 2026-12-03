@@ -1,3 +1,4 @@
+
 :root {
     font-family: "Geist", Roboto, system-ui, sans-serif;
     color: var(--text);
@@ -27,6 +28,22 @@
     --accent: var(--primary);
     --accent-soft: var(--subtle);
     --accent-text: var(--primary);
+
+    /* Messaggi chat - tema chiaro */
+    --user-message-bg: #1f2937;
+    --user-message-text: #f8fafc;
+    --assistant-message-bg: #ffffff;
+    --assistant-message-text: #111827;
+
+    /* Pulsanti */
+    --button-bg: #1f2937;
+    --button-text: #f8fafc;
+    --button-hover: #374151;
+    --button-disabled-bg: #dde0e4;
+    --button-disabled-text: #64748b;
+
+    /* Focus */
+    --focus-ring: rgba(31, 41, 55, 0.18);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -43,6 +60,22 @@
         --shadow: 0 2px 4px rgba(0,0,0,.25);
 
         --text-dim: #64748b;
+
+        /* Messaggi chat - tema scuro */
+        --user-message-bg:  #d3d3d3;
+        --user-message-text: #1f2937;
+        --assistant-message-bg: #1f2937;
+        --assistant-message-text: #f1f5f9;
+
+        /* Pulsanti */
+        --button-bg:  #d3d3d3;
+        --button-text: #1f2937;
+        --button-hover: #cbd5e1;
+        --button-disabled-bg: #374151;
+        --button-disabled-text: #94a3b8;
+
+        /* Focus */
+        --focus-ring: rgba(241, 245, 249, 0.18);
     }
 }
 
@@ -54,9 +87,11 @@ body {
     margin: 0;
     min-width: 320px;
     background: var(--bg);
+    color: var(--text);
 }
 
-button, textarea {
+button,
+textarea {
     font: inherit;
 }
 
@@ -65,6 +100,7 @@ button, textarea {
     min-height: 100svh;
 }
 
+/* DATA OVERVIEW */
 
 .overview-grid {
     display: grid;
@@ -82,7 +118,7 @@ button, textarea {
 }
 
 .overview-card.is-open {
-    z-index: 20; /* sopra le card vicine */
+    z-index: 20;
 }
 
 .overview-card-title {
@@ -139,7 +175,8 @@ button, textarea {
     background: var(--card-2);
 }
 
-/* Pannello flottante: non occupa spazio nel layout */
+/* PANNELLO FLOTTANTE */
+
 .overview-more {
     position: absolute;
     top: 100%;
@@ -149,7 +186,7 @@ button, textarea {
     border: 1px solid var(--border);
     border-radius: 0 0 8px 8px;
     background: var(--card);
-    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.45);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.12);
     max-height: 60vh;
     overflow-y: auto;
 }
@@ -157,6 +194,8 @@ button, textarea {
 .overview-card.is-open .overview-toggle {
     border-radius: 0;
 }
+
+/* SUGGERIMENTI */
 
 .suggestions {
     display: flex;
