@@ -1,4 +1,5 @@
-/* RESULTS TABLE (Tabulator in stile card) */
+
+/* RESULTS TABLE - TABULATOR */
 
 .message-table {
     width: 100%;
@@ -14,6 +15,8 @@
     color: var(--text) !important;
     font-size: 0.85rem;
 }
+
+/* HEADER */
 
 .tabulator .tabulator-header {
     border-bottom: 1px solid var(--border) !important;
@@ -51,28 +54,37 @@
     border-color: var(--accent);
 }
 
+/* TABLE BODY */
+
 .tabulator .tabulator-tableholder .tabulator-table {
     background: var(--card) !important;
 }
 
 .tabulator .tabulator-row {
-    background: var(--card) !important;
+    background: var(--paper) !important;
     color: var(--text) !important;
     border-bottom: 1px solid var(--border) !important;
 }
 
 .tabulator .tabulator-row.tabulator-row-even {
-    background: #1a1a20 !important;
+    background: var(--subtle) !important;
 }
 
-.tabulator .tabulator-row:hover {
-    background: #25203f !important;
-}
-
-.tabulator .tabulator-cell {
+.tabulator .tabulator-row .tabulator-cell {
+    background: transparent !important;
+    color: var(--text) !important;
     border-right: 1px solid var(--border) !important;
     padding: 12px 10px;
 }
+
+/* HOVER */
+
+.tabulator .tabulator-row:hover,
+.tabulator .tabulator-row.tabulator-row-even:hover {
+    background: var(--accent-soft) !important;
+}
+
+/* FOOTER */
 
 .tabulator .tabulator-footer {
     border-top: 1px solid var(--border) !important;
@@ -88,9 +100,14 @@
 }
 
 .tabulator .tabulator-footer .tabulator-page.active {
-    border-color: var(--accent);
-    background: var(--accent);
-    color: #fff;
+    border-color: var(--button-bg) !important;
+    background: var(--button-bg) !important;
+    color: var(--button-text) !important;
+}
+
+.tabulator .tabulator-footer .tabulator-page.active:hover {
+    background: var(--button-hover) !important;
+    color: var(--button-text) !important;
 }
 
 .tabulator .tabulator-footer .tabulator-page-size {
@@ -105,7 +122,7 @@
     color: var(--text-dim) !important;
 }
 
-/* SCROLLBAR TABELLA (orizzontale e verticale) */
+/* TABLE SCROLLBAR */
 
 .tabulator .tabulator-tableholder::-webkit-scrollbar,
 .message-table::-webkit-scrollbar {
@@ -134,7 +151,8 @@
     background: var(--card);
 }
 
-/* Firefox e browser senza ::-webkit-scrollbar */
+/* FIREFOX E ALTRI BROWSER */
+
 @supports not selector(::-webkit-scrollbar) {
     .tabulator .tabulator-tableholder,
     .message-table {
