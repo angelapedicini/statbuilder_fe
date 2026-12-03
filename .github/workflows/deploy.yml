@@ -1,0 +1,58 @@
+name: Build and publish StatBuilder
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      # Scarica il codice di StatBuilder FE
+      - name: Checkout StatBuilder
+        uses: actions/checkout@v4
+
+      # Configura Node.js
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      # Installa le dipendenze
+      - name: Install dependencies
+        run: npm ci
+
+      # Compila il frontend
+      - name: Build
+        run: npm run build
+
+      # Scarica il repository portfolio
+      - name: Checkout portfolio
+        uses: actions/checkout@v4
+        with:
+          repository: angelapedicini/portfolio
+          token: ${{ secrets.PORTFOLIO_TOKEN }}
+          path: portfolio
+
+      # Copia la build nel portfolio
+      - name: Copy build
+        run: |
+          rm -rf portfolio/statbuilder
+          mkdir -p portfolio/statbuilder
+          cp -R dist/. portfolio/statbuilder/
+
+      # Pubblica le modifiche nel repository portfolio
+      - name: Commit and push
+        run: |
+          cd portfolio
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add statbuilder
+          if ! git diff --cached --quiet; then
+            git commit -m "Update StatBuilder"
+            git push origin HEAD:main
+          fi
