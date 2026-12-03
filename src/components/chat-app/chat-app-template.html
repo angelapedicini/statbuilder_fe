@@ -1,0 +1,60 @@
+
+
+    <main class="chat-shell">
+        <header class="chat-header">
+            <div class="brand">
+                <div class="brand-icon">S</div>
+                <div>
+                    <h1>StatBuilder</h1>
+                    <p>AI-powered data reporting</p>
+                </div>
+            </div>
+        </header>
+
+        <section id="conversation" class="conversation">
+            <div class="welcome-message">
+                <div class="assistant-avatar">S</div>
+                <div class="message-content">
+                    <h2>Statistiche su misura, a parole tue</h2>
+                    <p>
+                        Un generatore di statistiche basato sul dataset Northwind:
+                        descrivi cosa vuoi sapere su clienti, ordini, prodotti,
+                        fornitori o dipendenti e le statistiche vengono create al volo,
+                        con una tabella che puoi filtrare e ordinare.
+                    </p>
+                    <p>Prova a chiedermi:</p>
+                    <div class="suggestions">
+                        <button type="button" class="suggestion" data-suggestion>
+                            Mostrami i clienti con il numero totale dei loro ordini ed il fatturato ricavato
+                        </button>
+                        <button type="button" class="suggestion" data-suggestion>
+                            Mostrami una panoramica dei dati disponibili
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="composer-area">
+            <form id="ask-form" class="composer">
+                <textarea
+                    id="question"
+                    placeholder="Chiedi qualcosa sui tuoi dati..."
+                    required
+                    maxlength="500"
+                    rows="1"
+                ></textarea>
+
+                <div class="composer-footer">
+                    <span id="char-count">0 / 500</span>
+                    <button type="submit" id="ask-button" aria-label="Invia messaggio">
+                        <span id="ask-label">Invia</span>
+                        <span id="ask-arrow" aria-hidden="true">↑</span>
+                    </button>
+                </div>
+            </form>
+            <p class="disclaimer">
+                StatBuilder può commettere errori. Verifica sempre i risultati.
+            </p>
+        </footer>
+    </main>
