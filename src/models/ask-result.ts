@@ -1,4 +1,8 @@
-import type { DataArea } from "./data-overview";
+// Un'area dati mostrata nella panoramica
+export type DataArea = { label: string; fields: string[] };
+
+// Una riga generica di un report
+export type TableRow = Record<string, unknown>;
 
 // Richiesta inviata al backend
 export interface AskRequest {
@@ -60,7 +64,7 @@ export interface PipelineRequest {
 // Data di un report: la richiesta eseguita e le righe in "result"
 export interface ReportData {
     request: PipelineRequest | null;
-    result: Record<string, unknown>[] | null;
+    result: TableRow[] | null;
 }
 
 // Descrizione di una tabella o di un campo (FieldDescriptionDto C#).

@@ -9,7 +9,6 @@ export const assistantMessageTemplate = `
         <div class="assistant-avatar">S</div>
         <div class="assistant-body">
             <div class="message-content">Sto elaborando la richiesta...</div>
-            <div class="message-metadata"></div>
             <div class="message-attachment"></div>
         </div>
     </article>

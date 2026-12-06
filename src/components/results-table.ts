@@ -1,9 +1,8 @@
+import type { TableRow } from '../models/ask-result';
 import {
     TabulatorFull as Tabulator,
     type ColumnDefinition
 } from 'tabulator-tables';
-
-type TableRow = Record<string, unknown>;
 
 const DECIMALS = 2;
 
@@ -94,7 +93,9 @@ export class ResultsTable {
             return;
         }
 
-        const fields = Object.keys(rows[0]);
+        // Unione delle chiavi di tutte le righe, non solo della prima:
+        // una colonna presente in una riga successiva non deve sparire.
+        const fields = [...new Set(rows.flatMap(row => Object.keys(row)))];
         const titles = buildTitles(fields);
 
         const columns = fields.map(field => buildColumn(field, titles[field], rows));

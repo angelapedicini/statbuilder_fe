@@ -132,10 +132,9 @@
     min-width: 0;
 }
 
-.message-metadata {
-    margin: 10px 0 0 6px;
-    color: var(--text-dim);
-    font-size: 0.78rem;
+/* Spazio tra il testo della risposta e l'allegato (tabella, overview, campi). */
+.message-attachment:not(:empty) {
+    margin-top: 10px;
 }
 
 .error-message {

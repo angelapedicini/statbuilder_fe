@@ -51,15 +51,18 @@ export class Composer {
         this.input.focus();
     }
 
-    /** Aggiunge un testo (es. il nome di un campo) in fondo a quanto già scritto. */
-    insertText(text: string): void {
-        const current = this.input.value.trim();
-        const next = current ? `${current} ${text.toLowerCase()}` : text;
+    /** Testo corrente, senza spazi ai bordi. */
+    getValue(): string {
+        return this.input.value.trim();
+    }
 
-        this.input.value = next.slice(0, this.input.maxLength);
+    /** Sostituisce il testo mantenendo le maiuscole e porta il cursore in fondo. */
+    setValue(text: string): void {
+        this.input.value = text.slice(0, this.input.maxLength);
         this.updateCounter();
         this.resize();
         this.input.focus();
+        this.input.setSelectionRange(this.input.value.length, this.input.value.length);
     }
 
     private clear(): void {

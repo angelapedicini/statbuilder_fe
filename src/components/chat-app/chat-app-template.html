@@ -11,16 +11,27 @@
             </div>
         </header>
 
-        <section id="conversation" class="conversation">
+        <section
+            id="conversation"
+            class="conversation"
+            role="log"
+            aria-live="polite"
+            aria-label="Conversazione"
+        >
             <div class="welcome-message">
                 <div class="assistant-avatar">S</div>
                 <div class="message-content">
-                    <h2>Statistiche su misura, a parole tue</h2>
+                    <h2>Statistiche, a parole tue</h2>
                     <p>
                         Un generatore di statistiche basato sul dataset Northwind:
                         descrivi cosa vuoi sapere su clienti, ordini, prodotti,
                         fornitori o dipendenti e le statistiche vengono create al volo,
                         con una tabella che puoi filtrare e ordinare.
+                    </p>
+                    
+                    <p>
+                        Se è il primo accesso, la risposta può richiedere qualche
+                        secondo in più: il server si sta avviando. (da pochi secondi a un minuto)
                     </p>
                     <p>Prova a chiedermi:</p>
                     <div class="suggestions">

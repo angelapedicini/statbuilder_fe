@@ -17,9 +17,6 @@ export class ChatApp {
     private readonly composer: Composer;
     private readonly resultsTable = new ResultsTable();
 
-    // Campi scelti nell'overview ("Campo (Tabella)"), per non aggiungerli due volte
-    private readonly pickedFields = new Set<string>();
-
     constructor(root: HTMLElement) {
         root.innerHTML = appTemplate;
 
@@ -31,18 +28,9 @@ export class ChatApp {
 
     /** I suggerimenti della welcome message riempiono la casella di testo al click. */
     private setupSuggestions(root: HTMLElement): void {
-        const textarea = getElement(root, '#question') as HTMLTextAreaElement;
-
         root.querySelectorAll<HTMLButtonElement>('[data-suggestion]').forEach(button => {
             button.addEventListener('click', () => {
-                // il testo viene sostituito, quindi la selezione dell'overview non vale più
-                this.pickedFields.clear();
-
-                textarea.value = button.textContent?.trim() ?? '';
-                // fa aggiornare contatore caratteri e altezza, se agganciati a "input"
-                textarea.dispatchEvent(new Event('input', { bubbles: true }));
-                textarea.focus();
-                textarea.setSelectionRange(textarea.value.length, textarea.value.length);
+                this.composer.setValue(button.textContent?.trim() ?? '');
             });
         });
     }
@@ -50,12 +38,10 @@ export class ChatApp {
     private async handleSubmit(message: string): Promise<void> {
         this.messages.addUserMessage(message);
 
-        // la selezione dell'overview vale per un solo messaggio
-        this.pickedFields.clear();
-
         const assistantMessage = this.messages.addAssistantMessage();
 
         this.composer.setLoading(true);
+        this.messages.setBusy(true);
 
         try {
             const context = loadContext();
@@ -79,6 +65,7 @@ export class ChatApp {
             assistantMessage.content.classList.add('error-message');
 
         } finally {
+            this.messages.setBusy(false);
             this.composer.setLoading(false);
             this.composer.focus();
         }
@@ -87,15 +74,18 @@ export class ChatApp {
     /** Aggiunge alla casella di testo il campo scelto, con la tabella di provenienza. */
     private pickField(field: string, areaLabel: string): void {
         const item = `${field} (${areaLabel})`;
+        const current = this.composer.getValue();
 
-        if (this.pickedFields.has(item)) return;
+        // Già presente: evita il doppione senza tenere uno stato parallelo alla textarea.
+        if (current.toLowerCase().includes(item.toLowerCase())) return;
 
-        const text = this.pickedFields.size === 0
+        // Il prefisso ha senso solo se la casella è vuota: se l'utente ha già
+        // scritto qualcosa, il campo si accoda alla sua frase.
+        const next = current.length === 0
             ? `${ChatApp.DESCRIBE_PREFIX}${item}`
-            : `, ${item}`;
+            : `${current}${/[,:]$/.test(current) ? ' ' : ', '}${item}`;
 
-        this.pickedFields.add(item);
-        this.composer.insertText(text);
+        this.composer.setValue(next);
     }
 
     private renderResult(
@@ -133,6 +123,9 @@ export class ChatApp {
             case ResponseKind.Clarification:
                 // Basta llmText, già mostrato sopra
                 break;
+
+            default:
+                throw new Error('Tipo di risposta non gestito.');
         }
     }
 }

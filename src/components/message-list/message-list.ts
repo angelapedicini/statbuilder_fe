@@ -4,7 +4,6 @@ import { assistantMessageTemplate, userMessageTemplate } from "./message-list-te
 
 export interface AssistantMessageView {
     content: HTMLElement;
-    metadata: HTMLElement;
     attachment: HTMLElement;
 }
 
@@ -32,9 +31,17 @@ export class MessageList {
 
         return {
             content: getElement(element, '.message-content'),
-            metadata: getElement(element, '.message-metadata'),
             attachment: getElement(element, '.message-attachment')
         };
+    }
+
+    /** Espone lo stato di attesa agli screen reader. */
+    setBusy(isBusy: boolean): void {
+        if (isBusy) {
+            this.container.setAttribute('aria-busy', 'true');
+        } else {
+            this.container.removeAttribute('aria-busy');
+        }
     }
 
     scrollToBottom(): void {

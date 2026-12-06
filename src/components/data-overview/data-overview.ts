@@ -1,4 +1,4 @@
-import type { DataArea } from "../../models/data-overview";
+import type { DataArea } from "../../models/ask-result";
 import { getElement } from "../../utils/dom";
 import  dataOverviewTemplate  from './data-overview-template.html?raw';
 
